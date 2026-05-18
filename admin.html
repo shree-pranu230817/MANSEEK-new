@@ -9,20 +9,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-card: #171717;
+            --bg-sidebar: #121212;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-red: #e11d48;
+            --primary-red-hover: #be123c;
+            --border-dark: #262626;
+            --white: #ffffff;
+            --transition-smooth: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
         .admin-wrapper {
             display: grid;
             grid-template-columns: 280px 1fr;
             min-height: 100vh;
-            background: #f8fafc;
-            color: #1e293b;
+            background: var(--bg-main);
+            color: var(--text-main);
         }
 
         .admin-sidebar {
-            background: white;
+            background: var(--bg-sidebar);
             padding: 40px 0;
             display: flex;
             flex-direction: column;
-            border-right: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-dark);
             position: sticky;
             top: 0;
             height: 100vh;
@@ -34,7 +54,7 @@
         }
 
         .sidebar-logo img {
-            filter: brightness(0);
+            filter: brightness(0) invert(1);
         }
 
         .sidebar-nav {
@@ -55,21 +75,21 @@
         }
 
         .nav-item:hover {
-            color: var(--primary-color);
-            background: rgba(99, 102, 241, 0.05);
+            color: var(--white);
+            background: rgba(225, 29, 72, 0.05);
         }
 
         .nav-item.active {
-            color: var(--primary-color);
-            background: rgba(99, 102, 241, 0.08);
-            border-left-color: var(--primary-color);
+            color: var(--primary-red);
+            background: rgba(225, 29, 72, 0.1);
+            border-left-color: var(--primary-red);
             font-weight: 700;
         }
 
         .admin-main {
             padding: 40px;
-            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.05), transparent 400px),
-                        radial-gradient(circle at bottom left, rgba(244, 63, 94, 0.05), transparent 400px);
+            background: radial-gradient(circle at top right, rgba(225, 29, 72, 0.05), transparent 400px),
+                        radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.02), transparent 400px);
         }
 
         .admin-header {
@@ -94,16 +114,16 @@
         }
 
         .card {
-            background: white;
+            background: var(--bg-card);
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border: 1px solid rgba(0,0,0,0.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-dark);
             transition: var(--transition-smooth);
         }
 
         .card:hover {
-            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
         }
 
         /* Stats Grid Enhanced */
@@ -117,11 +137,13 @@
         .stat-box {
             padding: 25px;
             border-radius: 20px;
-            color: white;
+            color: var(--white);
             position: relative;
             overflow: hidden;
             transition: var(--transition-smooth);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #1f1f1f 0%, #121212 100%);
+            border: 1px solid var(--border-dark);
         }
 
         .stat-box::after {
@@ -131,26 +153,27 @@
             right: -50%;
             width: 150px;
             height: 150px;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
             border-radius: 50%;
         }
 
         .stat-box:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            box-shadow: 0 15px 30px rgba(225, 29, 72, 0.15);
+            border-color: var(--primary-red);
         }
 
-        .stat-box.blue { background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%); }
-        .stat-box.green { background: linear-gradient(135deg, #10b981 0%, #34d399 100%); }
-        .stat-box.purple { background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); }
-        .stat-box.orange { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); }
+        .stat-box.blue { border-bottom: 3px solid var(--primary-red); }
+        .stat-box.green { border-bottom: 3px solid var(--white); }
+        .stat-box.purple { border-bottom: 3px solid #f43f5e; }
+        .stat-box.orange { border-bottom: 3px solid #ef4444; }
 
         .stat-box h5 {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 8px;
-            opacity: 0.9;
+            color: var(--text-muted);
         }
 
         .stat-box p {
@@ -165,23 +188,24 @@
             font-size: 13px; 
             font-weight: 600; 
             margin-bottom: 10px;
-            color: var(--text-color);
+            color: var(--text-main);
         }
 
         .form-group input, .form-group select, .form-group textarea {
             width: 100%; 
             padding: 14px; 
-            border: 1px solid #e2e8f0; 
+            border: 1px solid var(--border-dark); 
             border-radius: 12px; 
             outline: none;
             transition: var(--transition-smooth);
-            background: #f8fafc;
+            background: var(--bg-main);
+            color: var(--text-main);
         }
 
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--primary-color);
-            background: white;
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            border-color: var(--primary-red);
+            background: var(--bg-card);
+            box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
         }
 
         /* Image Upload Area */
@@ -190,13 +214,13 @@
         }
 
         .upload-area {
-            border: 2px dashed #cbd5e1;
+            border: 2px dashed var(--border-dark);
             border-radius: 16px;
             padding: 40px 20px;
             text-align: center;
             cursor: pointer;
             transition: var(--transition-smooth);
-            background: #f8fafc;
+            background: var(--bg-main);
             min-height: 180px;
             display: flex;
             align-items: center;
@@ -205,13 +229,13 @@
         }
 
         .upload-area:hover {
-            border-color: var(--primary-color);
-            background: rgba(99, 102, 241, 0.02);
+            border-color: var(--primary-red);
+            background: rgba(225, 29, 72, 0.05);
         }
 
         .upload-area i {
             font-size: 32px;
-            color: var(--primary-color);
+            color: var(--primary-red);
             margin-bottom: 12px;
         }
 
@@ -225,18 +249,19 @@
         th { 
             text-align: left; 
             padding: 18px 15px; 
-            background: #f8fafc; 
+            background: var(--bg-card); 
             font-size: 11px; 
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-muted);
-            border-bottom: 2px solid #f1f5f9;
+            border-bottom: 2px solid var(--border-dark);
         }
         td { 
             padding: 18px 15px; 
-            border-bottom: 1px solid #f1f5f9; 
+            border-bottom: 1px solid var(--border-dark); 
             font-size: 14px; 
             vertical-align: middle;
+            color: var(--text-main);
         }
 
         tr:last-child td { border-bottom: none; }
@@ -247,6 +272,9 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
+            color: var(--text-main);
+            background: var(--bg-main);
+            border: 1px solid var(--border-dark);
         }
 
         /* Quick Actions */
@@ -258,13 +286,13 @@
         }
 
         .action-card {
-            background: white;
+            background: var(--bg-card);
             padding: 30px;
             border-radius: 20px;
             text-align: left;
             cursor: pointer;
             transition: var(--transition-smooth);
-            border: 1px solid rgba(0,0,0,0.03);
+            border: 1px solid var(--border-dark);
             display: flex;
             flex-direction: column;
             gap: 15px;
@@ -272,8 +300,8 @@
 
         .action-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            border-color: var(--primary-color);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.1);
+            border-color: var(--primary-red);
         }
 
         .action-icon-circle {
@@ -283,13 +311,41 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--primary-color);
+            background: rgba(225, 29, 72, 0.1);
+            color: var(--primary-red);
         }
 
-        .action-card h4 { font-size: 18px; margin: 0; }
+        .action-card h4 { font-size: 18px; margin: 0; color: var(--text-main); }
         .action-card p { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
 
+        .btn-outline {
+            border: 1px solid var(--primary-red);
+            color: var(--primary-red);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: var(--primary-red);
+            color: var(--white);
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: var(--white);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: var(--primary-red-hover);
+        }
+
+        .btn-danger {
+            background: transparent;
+            color: var(--primary-red);
+            border: 1px solid var(--primary-red);
+        }
+        .btn-danger:hover {
+            background: var(--primary-red);
+            color: var(--white);
+        }
     </style>
 </head>
 <body>
@@ -313,7 +369,7 @@
             <nav class="sidebar-nav">
                 <div class="nav-item active" onclick="showTab('overview')">Main Dashboard</div>
             </nav>
-            <div class="nav-item" onclick="logout()" style="color: var(--accent-color); font-weight: 700;">Logout</div>
+            <div class="nav-item" onclick="logout()" style="color: var(--primary-red); font-weight: 700;">Logout</div>
             <div class="nav-item" style="margin-top: auto;" onclick="location.href='index.html'">View Storefront</div>
         </aside>
 
@@ -327,8 +383,8 @@
 
             <!-- Overview Tab -->
             <section id="overview" class="dashboard-content active">
-                <div class="card" style="text-align: center; margin-bottom: 30px; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: white; border: none; overflow: hidden; position: relative;">
-                    <div style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+                <div class="card" style="text-align: center; margin-bottom: 30px; background: linear-gradient(135deg, #1f1f1f 0%, #e11d48 100%); color: white; border: none; overflow: hidden; position: relative;">
+                    <div style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
                     <img src="assets/logo.svg" alt="ManSeek Logo" style="height: 100px; margin: 0 auto 20px; filter: brightness(0) invert(1);">
                     <h1 class="playfair" style="font-size: 2.5rem; margin-bottom: 10px; position: relative; z-index: 1;">MANSEEK DASHBOARD</h1>
                     <p style="opacity: 0.9; letter-spacing: 2px; font-weight: 500; position: relative; z-index: 1;">STREETWEAR COMMAND CENTER</p>
@@ -369,20 +425,20 @@
                         <span class="btn btn-outline" style="padding: 10px 20px; font-size: 11px; align-self: flex-start;">Open Inventory</span>
                     </div>
                     <div class="action-card" onclick="showTab('orders')">
-                        <div class="action-icon-circle" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                        <div class="action-icon-circle" style="background: rgba(255, 255, 255, 0.1); color: var(--white);">
                             <i class="icon-truck" style="mask-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect width=%2216%22 height=%2213%22 x=%222%22 y=%224%22 rx=%222%22></rect><path d=%22M22 7h-3v11h3V7Z%22></path><path d=%22M10 13v4%22></path><path d=%22M14 13v4%22></path></svg>');"></i>
                         </div>
                         <h4>Sales & Orders</h4>
                         <p>Track pending orders, manage shipments, and analyze your monthly revenue.</p>
-                        <span class="btn btn-outline" style="padding: 10px 20px; font-size: 11px; align-self: flex-start; border-color: #10b981; color: #10b981;">View Sales</span>
+                        <span class="btn btn-outline" style="padding: 10px 20px; font-size: 11px; align-self: flex-start; border-color: var(--white); color: var(--white);">View Sales</span>
                     </div>
                     <div class="action-card" onclick="showTab('settings')">
-                        <div class="action-icon-circle" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;">
-                            <i class="icon-user" style="mask-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.72v.18a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z%22></path><circle cx=%2212%22 cy=%2212%22 r=%223%22></circle></svg>');"></i>
+                        <div class="action-icon-circle" style="background: rgba(225, 29, 72, 0.1); color: var(--primary-red);">
+                            <i class="icon-user" style="mask-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2%22></path><circle cx=%2212%22 cy=%227%22 r=%224%22></circle></svg>');"></i>
                         </div>
                         <h4>Store Settings</h4>
                         <p>Change store name, update admin password, and manage system preferences.</p>
-                        <span class="btn btn-outline" style="padding: 10px 20px; font-size: 11px; align-self: flex-start; border-color: #f43f5e; color: #f43f5e;">Open Settings</span>
+                        <span class="btn btn-outline" style="padding: 10px 20px; font-size: 11px; align-self: flex-start; border-color: var(--primary-red); color: var(--primary-red);">Open Settings</span>
                     </div>
                 </div>
 
@@ -416,7 +472,7 @@
                                     <input type="file" id="p-img-file" accept="image/*" required style="display: none;">
                                     <div class="upload-area" onclick="document.getElementById('p-img-file').click()" id="upload-dropzone">
                                         <div id="img-preview-container">
-                                            <i class="icon-image" style="mask-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect width=%2218%22 height=%2218%22 x=%223%22 y=%223%22 rx=%222%22 ry=%222%22></rect><circle cx=%229%22 cy=%229%22 r=%222%22></circle><path d=%22m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21%22></path></svg>'); background-color: var(--primary-color); display: block; margin: 0 auto 10px; width: 32px; height: 32px;"></i>
+                                            <i class="icon-image" style="mask-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect width=%2218%22 height=%2218%22 x=%223%22 y=%223%22 rx=%222%22 ry=%222%22></rect><circle cx=%229%22 cy=%229%22 r=%222%22></circle><path d=%22m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21%22></path></svg>'); background-color: var(--primary-red); display: block; margin: 0 auto 10px; width: 32px; height: 32px;"></i>
                                             <p>Click to upload or drag image here</p>
                                             <span style="font-size: 11px; color: #94a3b8;">PNG, JPG or WebP (Max 2MB)</span>
                                         </div>
@@ -499,43 +555,36 @@
         </main>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-init.js"></script>
     <script>
         const defaultProducts = [
             {
-                id: "default-1",
-                name: "Midnight Stealth Hoodie",
+                id: "full-sleeve-1",
+                name: "Premium Full-Sleeve Hoodie",
                 category: "hoodies",
                 price: 2499,
                 originalPrice: 3499,
                 image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800",
-                description: "Premium heavyweight cotton hoodie in matte black. Features a relaxed fit and reinforced stitching for ultimate street style."
+                description: "Classic full-sleeve premium cotton hoodie for maximum comfort and style."
             },
             {
-                id: "default-2",
-                name: "Urban Nomad Oversized",
-                category: "hoodies",
-                price: 2999,
-                originalPrice: 3999,
-                image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=800",
-                description: "Comfort meets style with our signature oversized hoodie. Crafted from breathable fleece for year-round wear."
-            },
-            {
-                id: "default-3",
-                name: "Street Spirit Sleeveless",
+                id: "half-sleeve-1",
+                name: "Urban Half-Sleeve Hoodie",
                 category: "sleeveless",
                 price: 1899,
                 originalPrice: 2499,
                 image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&q=80&w=800",
-                description: "Edge out your competition with our sleeveless performance hoodie. Perfect for layering or showing off your gains."
+                description: "Versatile half-sleeve design for a modern urban look."
             },
             {
-                id: "default-4",
-                name: "Cyberpunk Edition Hoodie",
-                category: "hoodies",
+                id: "custom-option-1",
+                name: "Custom Design Studio",
+                category: "custom",
                 price: 3499,
                 originalPrice: 4999,
                 image: "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?auto=format&fit=crop&q=80&w=800",
-                description: "A limited edition drop featuring futuristic accents and premium tech-fleece material."
+                description: "Click to create your own unique design using our customizer."
             }
         ];
 
@@ -607,9 +656,9 @@
                 <tr>
                     <td><img src="${p.image}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"></td>
                     <td style="font-weight: 600;">${p.name}</td>
-                    <td style="color: var(--primary-color); font-weight: 700;">₹${p.price.toLocaleString('en-IN')}</td>
+                    <td style="color: var(--primary-red); font-weight: 700;">₹${p.price.toLocaleString('en-IN')}</td>
                     <td>
-                        <button onclick="deleteProduct(${p.id})" style="color: #f43f5e; border: 1px solid #fee2e2; background: #fff1f2; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.3s;">Delete</button>
+                        <button onclick="deleteProduct(${p.id})" style="color: var(--primary-red); border: 1px solid var(--primary-red); background: rgba(225, 29, 72, 0.1); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; transition: all 0.3s;">Delete</button>
                     </td>
                 </tr>
             `).join('');
@@ -625,17 +674,20 @@
                 return;
             }
 
-            list.innerHTML = orders.map(o => `
-                <tr>
-                    <td style="font-family: monospace; font-weight: 700; color: var(--primary-color);">#${o.id.substring(0,8)}</td>
-                    <td>
+        list.innerHTML = orders.map(o => `
+            <tr>
+                <td style="font-family: monospace; font-weight: 700; color: var(--primary-red);">
+                    #${o.id.substring(0,8)}
+                    ${o.paymentId ? `<div style="font-size: 10px; color: #10b981; margin-top: 5px;">${o.paymentId}</div>` : ''}
+                </td>
+                <td>
                         <div style="font-weight: 600;">${o.customerName}</div>
                         <div style="font-size: 11px; color: var(--text-muted);">${o.customerEmail}</div>
                     </td>
                     <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${o.items.map(i => `${i.name} (x${i.quantity})`).join(', ')}</td>
                     <td style="font-weight: 700;">₹${o.amount.toLocaleString('en-IN')}</td>
                     <td>
-                        <select class="status-badge" onchange="updateOrderStatus('${o.id}', this.value)" style="border: 1px solid #e2e8f0; background: white; cursor: pointer; outline: none;">
+                        <select class="status-badge" onchange="updateOrderStatus('${o.id}', this.value)" style="border: 1px solid var(--border-dark); background: var(--bg-card); color: var(--text-main); cursor: pointer; outline: none;">
                             <option value="Placed" ${o.status === 'PLACED' ? 'selected' : ''}>Placed</option>
                             <option value="Processing" ${o.status === 'PROCESSING' ? 'selected' : ''}>Processing</option>
                             <option value="Shipped" ${o.status === 'SHIPPED' ? 'selected' : ''}>Shipped</option>

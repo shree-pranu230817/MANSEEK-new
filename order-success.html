@@ -70,6 +70,8 @@
             .success-container { padding: 40px 20px; }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-init.js"></script>
 </head>
 <body>
     <section class="success-section">
@@ -92,8 +94,23 @@
     <script>
         const orders = JSON.parse(localStorage.getItem('manseek_orders')) || [];
         if (orders.length > 0) {
-            document.getElementById('display-order-id').textContent = orders[0].id;
+            const latestOrder = orders[0];
+            document.getElementById('display-order-id').textContent = latestOrder.id;
+            
+            // If the order has a Razorpay payment ID, display it
+            if (latestOrder.paymentId) {
+                const paymentInfo = document.createElement('div');
+                paymentInfo.style.marginTop = '10px';
+                paymentInfo.style.fontSize = '14px';
+                paymentInfo.style.color = '#10b981';
+                paymentInfo.style.fontWeight = '600';
+                paymentInfo.innerHTML = `Payment ID: <span style="font-family: monospace;">${latestOrder.paymentId}</span>`;
+                
+                const badge = document.getElementById('display-order-id');
+                badge.parentNode.insertBefore(paymentInfo, badge.nextSibling);
+            }
         }
     </script>
 </body>
 </html>
+

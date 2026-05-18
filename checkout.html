@@ -114,6 +114,8 @@
             .form-row { grid-template-columns: 1fr; }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-init.js"></script>
 </head>
 <body>
     <header id="main-header" class="scrolled">
@@ -196,12 +198,9 @@
                     <div class="form-section">
                         <h3>Payment Method</h3>
                         <div class="payment-method">
-                            <div class="method-card active" data-method="online">
+                            <div class="method-card active" data-method="online" style="cursor: default;">
                                 <img src="assets/razorpay-logo.png" alt="Razorpay" height="20" onerror="this.src='https://razorpay.com/favicon.png'">
-                                <p>Online Payment</p>
-                            </div>
-                            <div class="method-card" data-method="cod">
-                                <p>Cash on Delivery</p>
+                                <p>Secured Online Payment</p>
                             </div>
                         </div>
                     </div>
@@ -262,13 +261,6 @@
 
         // Payment Method Toggle
         let selectedMethod = 'online';
-        document.querySelectorAll('.method-card').forEach(card => {
-            card.addEventListener('click', () => {
-                document.querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
-                card.classList.add('active');
-                selectedMethod = card.dataset.method;
-            });
-        });
 
         // Auto-fill for logged in users
         document.addEventListener('DOMContentLoaded', () => {
@@ -313,36 +305,53 @@
                 date: new Date().toISOString()
             };
 
-            if (selectedMethod === 'online') {
-                const options = {
-                    "key": "rzp_test_YOUR_KEY_HERE",
-                    "amount": total * 100,
-                    "currency": "INR",
-                    "name": "ManSeek",
-                    "description": "Streetwear Purchase",
-                    "image": "assets/logo.svg",
-                    "handler": function (response){
-                        saveOrder(orderData);
-                        localStorage.removeItem('manseek_cart');
-                        location.href = 'order-success.html';
-                    },
-                    "prefill": {
-                        "name": `${firstName} ${lastName}`,
-                        "email": email,
-                        "contact": phone
-                    },
-                    "theme": {
-                        "color": "#6366f1"
-                    }
-                };
-                const rzp = new Razorpay(options);
-                rzp.open();
-            } else {
-                // COD
-                saveOrder(orderData);
-                localStorage.removeItem('manseek_cart');
-                location.href = 'order-success.html';
+            const options = {
+                "key": "rzp_test_YOUR_KEY_HERE",
+                "amount": total * 100,
+                "currency": "INR",
+                "name": "ManSeek",
+                "description": "Streetwear Purchase",
+                "image": "assets/logo.svg",
+                "handler": function (response){
+                    // Store the payment ID in the order data
+                    orderData.paymentId = response.razorpay_payment_id;
+                    saveOrder(orderData);
+                    localStorage.removeItem('manseek_cart');
+                    location.href = 'order-success.html';
+                },
+                "prefill": {
+                    "name": `${firstName} ${lastName}`,
+                    "email": email,
+                    "contact": phone
+                },
+                "theme": {
+                    "color": "#6366f1"
+                }
+            };
+            if (options.key === "rzp_test_YOUR_KEY_HERE") {
+                // Mocking the payment success for testing since no real key is provided
+                const mockPaymentBtn = document.querySelector('button[type="submit"]');
+                mockPaymentBtn.textContent = "Processing Payment...";
+                mockPaymentBtn.style.opacity = '0.7';
+                
+                setTimeout(() => {
+                    options.handler({
+                        razorpay_payment_id: "pay_mock_" + Math.random().toString(36).substring(2, 12),
+                        razorpay_order_id: "order_mock_" + Math.random().toString(36).substring(2, 12),
+                        razorpay_signature: "mock_signature_12345"
+                    });
+                }, 2000);
+                return;
             }
+
+            const rzp = new Razorpay(options);
+            
+            rzp.on('payment.failed', function (response){
+                console.error("Payment failed:", response.error);
+                alert("Payment Failed. Reason: " + response.error.description);
+            });
+            
+            rzp.open();
         });
 
         function saveOrder(order) {
@@ -354,3 +363,4 @@
     </script>
 </body>
 </html>
+

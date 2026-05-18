@@ -1,45 +1,38 @@
 // Default Products to show when the site is first opened
 const defaultProducts = [
     {
-        id: "default-1",
-        name: "Midnight Stealth Hoodie",
+        id: "full-sleeve-1",
+        name: "Premium Full-Sleeve Hoodie",
         category: "hoodies",
         price: 2499,
         originalPrice: 3499,
         image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800",
-        description: "Premium heavyweight cotton hoodie in matte black. Features a relaxed fit and reinforced stitching for ultimate street style."
+        description: "Classic full-sleeve premium cotton hoodie for maximum comfort and style."
     },
     {
-        id: "default-2",
-        name: "Urban Nomad Oversized",
-        category: "hoodies",
-        price: 2999,
-        originalPrice: 3999,
-        image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=800",
-        description: "Comfort meets style with our signature oversized hoodie. Crafted from breathable fleece for year-round wear."
-    },
-    {
-        id: "default-3",
-        name: "Street Spirit Sleeveless",
+        id: "half-sleeve-1",
+        name: "Urban Half-Sleeve Hoodie",
         category: "sleeveless",
         price: 1899,
         originalPrice: 2499,
         image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&q=80&w=800",
-        description: "Edge out your competition with our sleeveless performance hoodie. Perfect for layering or showing off your gains."
+        description: "Versatile half-sleeve design for a modern urban look."
     },
     {
-        id: "default-4",
-        name: "Cyberpunk Edition Hoodie",
-        category: "hoodies",
+        id: "custom-option-1",
+        name: "Custom Design Studio",
+        category: "custom",
         price: 3499,
         originalPrice: 4999,
         image: "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?auto=format&fit=crop&q=80&w=800",
-        description: "A limited edition drop featuring futuristic accents and premium tech-fleece material."
+        description: "Click to create your own unique design using our customizer."
     }
 ];
 
 // Load Products from LocalStorage or use defaults
 let products = JSON.parse(localStorage.getItem('manseek_inventory'));
+
+// Always keep user-added products, but populate with defaults if empty
 if (!products || products.length === 0) {
     products = defaultProducts;
     localStorage.setItem('manseek_inventory', JSON.stringify(products));
@@ -148,32 +141,35 @@ function renderFeaturedProducts() {
     }
     
     featuredGrid.style.display = 'grid';
-    featuredGrid.innerHTML = products.map(product => `
-        <div class="product-card" data-aos="fade-up">
-            <div class="product-img-wrapper">
-                <a href="product.html?id=${product.id}">
-                    <img src="${product.image}" alt="${product.name}">
-                </a>
-                <div class="product-actions">
-                    <button class="action-btn" onclick="event.stopPropagation(); addToCart('${product.id}')">
-                        <i class="icon-shopping-cart"></i>
-                    </button>
-                    <button class="action-btn">
-                        <i class="icon-heart"></i>
-                    </button>
+    featuredGrid.innerHTML = products.map(product => {
+        const productLink = product.category === 'custom' ? 'custom.html' : `product.html?id=${product.id}`;
+        return `
+            <div class="product-card" data-aos="fade-up">
+                <div class="product-img-wrapper">
+                    <a href="${productLink}">
+                        <img src="${product.image}" alt="${product.name}">
+                    </a>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); addToCart('${product.id}')">
+                            <i class="icon-shopping-cart"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="icon-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <a href="${productLink}" style="text-decoration: none; color: inherit;">
+                        <h3>${product.name}</h3>
+                    </a>
+                    <div class="product-price">
+                        <span class="old-price">₹${product.originalPrice}</span>
+                        <span class="current-price">₹${product.price.toLocaleString('en-IN')}</span>
+                    </div>
                 </div>
             </div>
-            <div class="product-info">
-                <a href="product.html?id=${product.id}" style="text-decoration: none; color: inherit;">
-                    <h3>${product.name}</h3>
-                </a>
-                <div class="product-price">
-                    <span class="old-price">₹${product.originalPrice}</span>
-                    <span class="current-price">₹${product.price.toLocaleString('en-IN')}</span>
-                </div>
-            </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
 
 function toggleCart() {
